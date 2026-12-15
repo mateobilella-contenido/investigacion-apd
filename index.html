@@ -364,6 +364,18 @@ dialog#dz{border-radius:26px}
 .side .vers{font:600 9.5px Inter,sans-serif;color:#5d6570;letter-spacing:.08em;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg)}
 @media(min-width:861px){body{padding-left:104px}}
 @media(max-width:860px){.side{height:70px;width:auto;padding:0 8px}.side a{width:auto;flex:1;padding:9px 0 8px}.side a span{display:block}.side .vers{display:none}body{padding-bottom:92px}}
+
+.pjc>img{transform-origin:50% 35%;animation:pjVive 14s ease-in-out infinite alternate}
+@keyframes pjVive{0%{transform:scale(1.01) translate(0,0) rotate(0)}50%{transform:scale(1.045) translate(-.6%,-.8%) rotate(-.4deg)}100%{transform:scale(1.03) translate(.6%,-.3%) rotate(.3deg)}}
+.pjc .luz{position:absolute;inset:-20%;z-index:2;pointer-events:none;mix-blend-mode:soft-light;
+ background:radial-gradient(40% 30% at 30% 30%,#ffffffaa,transparent 70%),radial-gradient(35% 25% at 75% 60%,#A9D18E88,transparent 70%);animation:pjLuz 10s ease-in-out infinite alternate}
+@keyframes pjLuz{from{transform:translate(-8%,-4%)}to{transform:translate(8%,6%)}}
+.pjc .barrido{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 40%,#ffffff26 50%,transparent 60%);
+ transform:translateX(-130%);animation:pjBarrido 7s ease-in-out 1.5s infinite}
+@keyframes pjBarrido{0%{transform:translateX(-130%)}35%,100%{transform:translateX(130%)}}
+.pjc{animation:pjAura 5s ease-in-out infinite}
+@keyframes pjAura{0%,100%{box-shadow:0 30px 60px -30px #000}50%{box-shadow:0 30px 60px -30px #000,0 0 50px -8px #A9D18E77}}
+.pjc>img{will-change:transform}
 </style>
 </head>
 <body>
@@ -431,7 +443,7 @@ dialog#dz{border-radius:26px}
       </aside>
 
       <figure class="pjc" id="pjc" style="margin:0">
-        <img src="img/avatar.jpg" alt="Avatar de IA de Germán: anteojos negros, campera negra y remera blanca sobre fondo oscuro con luz verde">
+        <i class="luz"></i><i class="barrido"></i><img src="img/avatar.jpg" alt="Avatar de IA de Germán: anteojos negros, campera negra y remera blanca sobre fondo oscuro con luz verde">
         <span class="rot">Avatar IA · hecho desde su foto de Instagram</span>
         <div class="hs" style="--x:60%;--y:15%"><button aria-label="Frase madre">+</button><div class="pop"><b>Frase madre</b>"No te voy a motivar. Te voy a mostrar cómo."</div></div>
         <div class="hs izq" style="--x:67%;--y:26%"><button aria-label="Mirada">+</button><div class="pop"><b>La mirada</b>Piensa, mide y explica. Nunca grita ni promete de más: la calma es la autoridad.</div></div>
