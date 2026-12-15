@@ -346,18 +346,37 @@ dialog#dz{border-radius:26px}
 @media(max-width:700px){.pjg{grid-template-columns:minmax(0,1fr)}.hs .pop{width:190px}.top,.yt{margin-inline:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.chart path.ln{stroke-dashoffset:0}}
 
+
+/* ===== vistas en bloques + barra lateral con etiquetas ===== */
+[hidden],[data-vista]:not(.on){display:none!important}
+[data-vista].on{animation:vin .5s cubic-bezier(.2,.7,.2,1) both}
+.barra-filtros[data-vista].on{animation-name:vfade}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes vfade{from{opacity:0}to{opacity:1}}
+.side{width:84px;gap:6px;padding:16px 0}
+.side .logo{width:46px;height:46px;border-radius:16px;font-size:14px;margin-bottom:14px}
+.side a{width:68px;height:auto;padding:11px 0 9px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
+.side a span{position:static;opacity:1;transform:none;background:none;border:0;padding:0;font:600 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;color:inherit;pointer-events:none}
+.side a.on{background:linear-gradient(160deg,#A9D18E33,#A9D18E0d);color:#d8f0c4;box-shadow:inset 0 0 0 1px #A9D18E55,0 10px 30px -12px #A9D18E88}
+.side a.on svg{filter:drop-shadow(0 0 6px #A9D18Eaa)}
+.side a.on::before{left:-8px;top:16px;bottom:16px}
+.side svg{width:22px;height:22px}
+.side .vers{font:600 9.5px Inter,sans-serif;color:#5d6570;letter-spacing:.08em;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg)}
+@media(min-width:861px){body{padding-left:104px}}
+@media(max-width:860px){.side{height:70px;width:auto;padding:0 8px}.side a{width:auto;flex:1;padding:9px 0 8px}.side a span{display:block}.side .vers{display:none}body{padding-bottom:92px}}
 </style>
 </head>
 <body>
 <nav class="side gl" aria-label="Secciones">
   <div class="logo">APD</div>
   <a href="#inicio" data-s="inicio"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>Panel</span></a>
-  <a href="#personaje" data-s="personaje"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7"/></svg><span>Personaje de marca</span></a>
-  <a href="#youtube-plan" data-s="youtube-plan"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><span>Plan de YouTube</span></a>
-  <a href="#archivo" data-s="archivo"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Archivo de outliers</span></a>
+  <a href="#personaje" data-s="personaje"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7"/></svg><span>Personaje</span></a>
+  <a href="#youtube-plan" data-s="youtube-plan"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><span>YouTube</span></a>
+  <a href="#archivo" data-s="archivo"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Archivo</span></a>
   <div class="sp"></div>
+  <div class="vers">APD · Investigación</div>
 </nav>
-<header class="band top" id="inicio">
+<header class="band top" id="inicio" data-vista="inicio">
   <canvas id="fx" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="head">
@@ -382,7 +401,7 @@ dialog#dz{border-radius:26px}
   </div>
 </header>
 
-<section class="band pj" id="personaje">
+<section class="band pj" id="personaje" data-vista="personaje">
   <div class="wrap">
     <div class="pjh">
       <div><span class="eyebrow">Personaje de marca</span><h2>El operador reflexivo</h2></div>
@@ -474,7 +493,7 @@ dialog#dz{border-radius:26px}
   </div>
 </section>
 
-<section class="band">
+<section class="band" data-vista="inicio">
   <div class="wrap info">
     <div>
       <h2>CLASE y DIGITAL cargan el embudo</h2>
@@ -493,7 +512,7 @@ dialog#dz{border-radius:26px}
 </section>
 
 
-<section class="band yt" id="youtube-plan">
+<section class="band yt" id="youtube-plan" data-vista="youtube-plan">
   <div class="wrap">
     <h2>YouTube: los 12 videos que Germán graba primero</h2>
     <p class="lead">4 por mes durante 3 meses, grabados en el batch mensual. Cada uno sale de un outlier probado en grande (la mayoría con entre 100 mil y 1,2 millones de vistas, de EE. UU., Brasil y el mercado hispano) y está adaptado al avatar en conciencia baja/media. Tocá un video para ver el plan completo: por qué se eligió, títulos, miniatura, gancho, estructura y descripción.</p>
@@ -544,7 +563,7 @@ dialog#dz{border-radius:26px}
 </section>
 <dialog id="dz" aria-label="Plan completo del video"></dialog>
 
-<div class="barra-filtros band" style="padding-block:12px" id="archivo">
+<div class="barra-filtros band" style="padding-block:12px" id="archivo" data-vista="archivo">
   <div class="wrap">
     <div class="filtros">
       <div class="seg" role="group" aria-label="Plataforma">
@@ -562,7 +581,7 @@ dialog#dz{border-radius:26px}
   </div>
 </div>
 
-<main class="band" style="padding-top:0">
+<main class="band" style="padding-top:0" data-vista="archivo">
   <div class="wrap">
     <p class="aviso" id="aviso" hidden>Piezas que sacaste. Tocá "Restaurar" para devolverlas al archivo.</p>
     <div class="grid" id="grid"></div>
@@ -660,6 +679,7 @@ function render() {
 }
 
 function ir(t, c, id) {
+  ver('archivo');
   st.t = t; st.c = c || ''; st.q = ''; st.pap = fuera.has(id); document.getElementById('q').value = '';
   render();
   const el = id ? document.getElementById('c-' + id) : document.getElementById('archivo');
@@ -801,8 +821,18 @@ document.getElementById('pjc').addEventListener('click', e => {
   if (h && e.target.closest('button')) h.classList.toggle('on');
 });
 const SL = [...document.querySelectorAll('.side a')];
-const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) SL.forEach(a => a.classList.toggle('on', a.dataset.s === e.target.id)); }), {rootMargin: '-45% 0px -50% 0px'});
-SL.forEach(a => { const s = document.getElementById(a.dataset.s); if (s) sio.observe(s); });
+const VS = [...document.querySelectorAll('[data-vista]')];
+function ver(v) {
+  if (!SL.some(a => a.dataset.s === v)) v = 'inicio';
+  const ya = SL.find(a => a.classList.contains('on'));
+  VS.forEach(x => x.classList.toggle('on', x.dataset.vista === v));
+  SL.forEach(a => { a.classList.toggle('on', a.dataset.s === v); if (a.dataset.s === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+  if (!ya || ya.dataset.s !== v) window.scrollTo(0, 0);
+}
+SL.forEach(a => a.addEventListener('click', e => { e.preventDefault(); ver(a.dataset.s); }));
+window.addEventListener('hashchange', () => ver(location.hash.slice(1)));
+ver(location.hash.slice(1));
 
 render();
 }
