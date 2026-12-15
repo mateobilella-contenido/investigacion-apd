@@ -376,6 +376,7 @@ dialog#dz{border-radius:26px}
 .pjc{animation:pjAura 5s ease-in-out infinite}
 @keyframes pjAura{0%,100%{box-shadow:0 30px 60px -30px #000}50%{box-shadow:0 30px 60px -30px #000,0 0 50px -8px #A9D18E77}}
 .pjc>img{will-change:transform}
+.pjc>video.vid{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 22%;animation:pjVive 14s ease-in-out infinite alternate}
 </style>
 </head>
 <body>
@@ -443,7 +444,7 @@ dialog#dz{border-radius:26px}
       </aside>
 
       <figure class="pjc" id="pjc" style="margin:0">
-        <i class="luz"></i><i class="barrido"></i><img src="img/avatar.jpg" alt="Avatar de IA de Germán: anteojos negros, campera negra y remera blanca sobre fondo oscuro con luz verde">
+        <i class="luz"></i><i class="barrido"></i><img src="img/avatar.jpg" alt="Avatar de IA de Germán: anteojos negros, campera negra y remera blanca sobre fondo oscuro con luz verde"><video class="vid" src="img/avatar.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
         <span class="rot">Avatar IA · hecho desde su foto de Instagram</span>
         <div class="hs" style="--x:60%;--y:15%"><button aria-label="Frase madre">+</button><div class="pop"><b>Frase madre</b>"No te voy a motivar. Te voy a mostrar cómo."</div></div>
         <div class="hs izq" style="--x:67%;--y:26%"><button aria-label="Mirada">+</button><div class="pop"><b>La mirada</b>Piensa, mide y explica. Nunca grita ni promete de más: la calma es la autoridad.</div></div>
